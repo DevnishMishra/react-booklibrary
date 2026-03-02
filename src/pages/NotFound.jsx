@@ -1,13 +1,13 @@
-import { useLocation, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function NotFound() {
-  const location = useLocation();
-
   return (
-    <div>
-      <h2>404 - Page Not Found</h2>
-      <p>Invalid URL: {location.pathname}</p>
-      <Link to="/">Go Home</Link>
+    <div className="notfound">
+      <h1>404</h1>
+      <p>Page Not Found</p>
+      <Link to="/">
+        <button>Go Home</button>
+      </Link>
     </div>
   );
 }

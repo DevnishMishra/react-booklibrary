@@ -1,32 +1,45 @@
-import { useParams, Link } from "react-router-dom";
-import { dummyBooks } from "../data/dummyBooks";
+import { useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { useState } from "react";
+import BookCard from "../components/BookCard";
 
 function BrowseBooks() {
   const { category } = useParams();
-  const [search, setSearch] = useState(""); 
-  const filtered = dummyBooks.filter(
-    book => book.category === category
-  ).filter(book =>
-    book.title.toLowerCase().includes(search.toLowerCase()) ||
-    book.author.toLowerCase().includes(search.toLowerCase())
+  const books = useSelector((state) => state.books.books);
+  const [search, setSearch] = useState("");
+
+  // Filter by category
+  const categoryFiltered = books.filter((book) =>
+    category
+      ? book.category.toLowerCase() === category.toLowerCase()
+      : true
   );
+
+  // Filter by search (title OR author)
+  const finalFiltered = categoryFiltered.filter(
+    (book) =>
+      book.title.toLowerCase().includes(search.toLowerCase()) ||
+      book.author.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div>
-      <h2>{category} Books</h2>
+      <h2>Browse Books</h2>
 
-      {filtered.map(book => (
-        <div key={book.id}>
-          <h4>{book.title}</h4>
-          <Link to={`/book/${book.id}`}>View Details</Link>
-          <input
-  type="text"
-  placeholder="Search..."
-  value={search}
-  onChange={(e) => setSearch(e.target.value)}
-/>
-        </div>
-      ))}
+      <input
+        type="text"
+        placeholder="Search by title or author"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      {finalFiltered.length === 0 ? (
+        <p>No books found</p>
+      ) : (
+        finalFiltered.map((book) => (
+          <BookCard key={book.id} book={book} />
+        ))
+      )}
     </div>
   );
 }

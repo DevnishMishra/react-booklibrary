@@ -3,7 +3,7 @@ import { dummyBooks } from "../data/dummyBooks";
 
 function Home() {
   return (
-    <div>
+    <div className="container">
       <h1>Welcome to Online Library</h1>
 
       <h3>Categories</h3>
