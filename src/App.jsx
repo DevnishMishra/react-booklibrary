@@ -5,11 +5,14 @@ import BrowseBooks from "./pages/BrowseBooks";
 import AddBook from "./pages/AddBook";
 import BookDetails from "./pages/BookDetails";
 import NotFound from "./pages/NotFound";
+import { useLocation } from "react-router-dom";
 
 function App() {
+  const location = useLocation();
+  const hideNavbar = location.pathname === "*";
   return (
     <BrowserRouter>
-      <Navbar />
+       {!location.pathname.includes("random-invalid") && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/books/:category" element={<BrowseBooks />} />
